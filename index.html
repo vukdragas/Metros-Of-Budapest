@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Budapest Metro</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="menu" class="screen active">
+  <h1>Subways of Budapest</h1>
+  <p class="subtitle">Connect stations and explore the metro network</p>
+  
+  <div class="input-group">
+    <input id="playerName" placeholder="Enter your name" />
+  </div>
+  
+  <div class="btn-container">
+    <button id="startBtn">Start Game</button>
+    <button id="scoresBtn">View Scores</button>
+    <button id="descBtn">Game Description</button>
+  </div>
+</div>
+
+<div id="game" class="screen">
+  <div class="game-container">
+    <div class="game-board">
+      <canvas id="grid"></canvas>
+    </div>
+    
+    <div class="game-sidebar">
+      <div class="game-header">
+        <h2 id="welcome">Welcome, Player!</h2>
+      </div>
+      <div class="timer-container">
+        <div class="timer-title">Elapsed Time</div>
+        <div class="timer-display"><span id="timer">0.0</span> s</div>
+      </div>
+      <div class="card-container">
+        <div class="current-card">
+          <h2 class="card-header"></h2>
+        </div>
+      </div>
+      <button id="cardBtn">Pull Card</button>
+      <div class="score-container">
+          <div class="score-title">Score sheet</div>
+          <ul class="score-list">
+            <li id="1">Round 1: </li>
+            <li id="2">Round 2: </li>
+            <li id="3">Round 3: </li>
+            <li id="4">Round 4: </li>
+            <li id="Final">Final: </li>
+          </ul>
+        </div>
+      <button id="backToMenuBtn" class="back-arrow-btn"><<</button>
+    </div>
+  </div>
+</div>
+
+<div id="scores" class="screen">
+  <h2> Previous Scores</h2>
+  <ul id="scoreList"></ul>
+  <div class="btn-container">
+    <button class="secondary-btn" id="backBtn1">Back to Menu</button>
+  </div>
+</div>
+
+<div id="desc" class="screen">
+  <h2> Game Description</h2>
+  <div class="description-content">
+    <p>The JavaScript project is a single-player metro-building game where the goal is to collect as many points as <br>possible.
+      The game consists of four rounds, each consisting of several turns, during which the player builds one metro line (M1/yellow, M2/red, M3/blue, M4/green).
+      The order of the rounds is random. To build metro segments, you draw station cards that can show the letter A, B, C, D, or a Joker symbol 
+      (and one card with a Switch symbol, this is for extra points, explained later).The letters indicate which station type you 
+      can extend your current metro line to. If during a round we draw the eighth station card, we can still build it; afterwards, the round ends, 
+      and we begin constructing the next metro line (by reshuffling the deck). The game ends when the fourth round is completed.<br>
+      <br>
+      We draw a station card showing one of A, B, C, D, a Joker symbol, or (later) a Switch symbol. Then, we may draw a segment — but under what restrictions?<br>
+      - Drawing a segment is always optional.If you cannot or don’t want to draw, you may simply draw the next card.<br>
+      - Each segment must be a straight line, either horizontal or vertical (or optionally diagonal at 45° in the advanced version).<br>
+      - In a round, the first segment must start from the starting station of the current line and end at a station whose type matches the drawn card.<br>
+      - Every subsequent segment must start from one of the current line’s endpoints (except for switch cards) and end at a station whose type matches the card
+        (except for Jokers).<br>
+      - Each segment must connect exactly two stations.<br>
+      - A segment cannot pass through a third station that is neither its start nor its end.<br>
+      - Segments cannot cross other segments in open areas — only at stations.A line cannot re-enter a station it has already visited (except with a switch card).
+        However, you may connect to stations already used by other lines — these become busy junctions.<br>
+      - You cannot draw multiple segments between the same two stations (no parallel segments), even between different lines.<br>
+      - Station ID 30 (called Deák tér) acts as a Joker — any card may connect to it, as long as other rules are followed.<br>
+      <br>
+      When a round ends, calculate the points before moving to the next one:<br>
+      PK = Number of districts this line passes through<br>
+      PM = Number of stations it touches in the district where it has the most stations<br>
+      PD = Number of times it crosses the Danube<br>
+      FP = (PK × PM) + PD → this round’s score<br>
+      Touching a railway station doesn’t score points just yet. When we connect a railway station with a segment, <br>
+      we mark it on the railway station scoring scale, which is worth increasingly more points: 0, 1, 2, 4, 6, 8, 11, 14, 17, 21, 25. <br>
+      You can imagine it as a slider that starts at zero and moves one step to the right each time we touch a station.<br>
+      <br>
+      The next round proceeds similarly, but we shuffle the cards before starting a new round. After all four rounds, calculate the final score:<br>
+      Rounds: sum of all FP values → Sum(FP) = (FP1 + FP2 + FP3 + FP4)<br>
+      Railway stations: add the final PP (railway points from the track)<br>
+      Junctions: We count how many stations are served by two different metro lines (CSP2), how many by three different lines (CSP3), <br>
+      and how many by all four metro lines (CSP4). Junctions with two metro lines are worth 2 points, those with three lines are worth 5 points, <br>
+      and those with four lines are worth 9 points (these are busy hubs, so they earn a bunch of junction points).<br>
+      Final score = Sum(FP) + PP + (2 × CSP2) + (5 × CSP3) + (9 × CSP4)<br>
+      That’s the end of the game.<br>
+    </p>
+  </div>
+  <div class="btn-container">
+    <button class="secondary-btn" id="backBtn2">Back to Menu</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
